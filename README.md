@@ -73,4 +73,23 @@ If the AI still gives no answer, that claim goes to `MANUAL_REVIEW` and the run 
 - Convert other currencies with the exchange rate for the document date.
 - Support partial approval, for example a lunch without the beer.
 - Add a simple screen for resolving `MANUAL_REVIEW` claims.
- 
+
+## Bonus: protecting the pipeline from regressions
+
+This happened during development: a prompt change fixed two wrong decisions (claims 33 and 36), but it also changed
+the decision for claim 10. This was visible only after comparing the new results with the previous ones, so I would
+automate that comparison:
+
+1. **Labelled examples.** Keep a set of documents with the expected category, amount and decision, checked by a person.
+   Add edge cases, such as exactly 200 EUR or a taxi at night, and every mistake found later.
+2. **Automatic comparison.** On every change of a prompt, schema or model, run the pipeline on this set without the
+   cache and list every difference. Explanations are not compared word for word, because their wording changes.
+3. **Clear pass criteria.** Amounts must match exactly. No claim that should be rejected or reviewed may become
+   approved, because a wrong approval costs money. A person must confirm any other difference before the change is
+   accepted.
+4. **Repeated runs.** The model can answer differently each time, so run every example several times and mark the
+   unstable ones.
+5. **Separate checks for each step.** Compare the extracted data, the AI assessment and the final decision separately,
+   to see which step got worse. The policy rules already have unit tests that do not need the AI.
+6. **Fixed model version.** In production, use a specific model version instead of the `latest` alias, so the model
+   cannot change without this check.

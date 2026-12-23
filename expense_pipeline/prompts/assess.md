@@ -23,7 +23,9 @@ lines: one entry for every line item, with the same index.
 - transport_type: public_transport (bus, train, tram, metro, passes), taxi, or other for the remaining
   transport such as parking. Use none for lines that are not transport.
 - is_alcohol: true when the item is an alcoholic drink.
-- is_personal: true when the item itself is for private use or leisure and not for work.
+- is_personal: decide from the item itself, whatever the claim says. True when people normally buy it
+  for private use or leisure, such as games and gaming accessories, toys or cosmetics. False for ordinary
+  meals, travel and work tools.
 
 client_name: the client's name when the claim says the expense was with or for a client and names that
 client. Otherwise null. A client who is mentioned without a name does not count.
