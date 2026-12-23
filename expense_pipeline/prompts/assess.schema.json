@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "index": { "type": "integer" },
+          "category": {
+            "type": "string",
+            "enum": ["meal", "transport", "accommodation", "equipment", "software", "services", "other"]
+          },
+          "transport_type": { "type": "string", "enum": ["none", "public_transport", "taxi", "other"] },
+          "is_alcohol": { "type": "boolean" },
+          "is_personal": { "type": "boolean" }
+        },
+        "required": ["index", "category", "transport_type", "is_alcohol", "is_personal"]
+      }
+    },
+    "client_name": { "type": ["string", "null"] },
+    "purpose": {
+      "type": "object",
+      "properties": {
+        "items_match_claim": { "type": "boolean" },
+        "timing": { "type": "string", "enum": ["usual", "unusual", "not_printed"] },
+        "status": { "type": "string", "enum": ["clear", "missing"] },
+        "explanation": { "type": "string" }
+      },
+      "required": ["items_match_claim", "timing", "status", "explanation"]
+    }
+  },
+  "required": ["lines", "client_name", "purpose"]
+}

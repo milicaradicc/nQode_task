@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+
+# secrets and local AI response cache
+.env
+.cache/

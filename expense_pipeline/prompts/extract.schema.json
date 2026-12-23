@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "document_type": { "type": "string", "enum": ["invoice", "receipt", "ticket", "credit_note", "other"] },
+    "issuer": { "type": "string" },
+    "document_number": { "type": "string" },
+    "date": { "type": ["string", "null"] },
+    "time": { "type": ["string", "null"] },
+    "currency": { "type": "string" },
+    "total": { "type": "number" },
+    "line_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "amount": { "type": "number" },
+          "nights": { "type": ["integer", "null"] }
+        },
+        "required": ["description", "amount", "nights"]
+      }
+    }
+  },
+  "required": ["document_type", "issuer", "document_number", "date", "time", "currency", "total", "line_items"]
+}
